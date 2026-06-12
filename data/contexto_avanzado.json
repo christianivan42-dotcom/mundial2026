@@ -1,0 +1,379 @@
+{
+    "_doc": "Factores socio-economicos y deportivos por seleccion. Se traducen a puntos Elo via reglas en ajustes_2026.json → contexto_avanzado_pesos.",
+    "Mexico": {
+        "pib_per_capita": 11500,
+        "gini": 0.45,
+        "valor_mercado_mill": 220,
+        "minutos_promedio": 2800,
+        "experiencia_mundiales": 45,
+        "coef_clubes": 62
+    },
+    "South Africa": {
+        "pib_per_capita": 6800,
+        "gini": 0.63,
+        "valor_mercado_mill": 90,
+        "minutos_promedio": 2600,
+        "experiencia_mundiales": 6,
+        "coef_clubes": 35
+    },
+    "South Korea": {
+        "pib_per_capita": 35000,
+        "gini": 0.31,
+        "valor_mercado_mill": 180,
+        "minutos_promedio": 2900,
+        "experiencia_mundiales": 34,
+        "coef_clubes": 55
+    },
+    "Czech Republic": {
+        "pib_per_capita": 29000,
+        "gini": 0.25,
+        "valor_mercado_mill": 160,
+        "minutos_promedio": 2750,
+        "experiencia_mundiales": 9,
+        "coef_clubes": 52
+    },
+    "Canada": {
+        "pib_per_capita": 54000,
+        "gini": 0.31,
+        "valor_mercado_mill": 200,
+        "minutos_promedio": 2600,
+        "experiencia_mundiales": 3,
+        "coef_clubes": 48
+    },
+    "Switzerland": {
+        "pib_per_capita": 94000,
+        "gini": 0.33,
+        "valor_mercado_mill": 250,
+        "minutos_promedio": 2800,
+        "experiencia_mundiales": 38,
+        "coef_clubes": 65
+    },
+    "Qatar": {
+        "pib_per_capita": 84000,
+        "gini": 0.35,
+        "valor_mercado_mill": 30,
+        "minutos_promedio": 2400,
+        "experiencia_mundiales": 3,
+        "coef_clubes": 30
+    },
+    "Bosnia and Herzegovina": {
+        "pib_per_capita": 7800,
+        "gini": 0.33,
+        "valor_mercado_mill": 100,
+        "minutos_promedio": 2700,
+        "experiencia_mundiales": 3,
+        "coef_clubes": 42
+    },
+    "Brazil": {
+        "pib_per_capita": 10100,
+        "gini": 0.52,
+        "valor_mercado_mill": 850,
+        "minutos_promedio": 3000,
+        "experiencia_mundiales": 114,
+        "coef_clubes": 78
+    },
+    "Morocco": {
+        "pib_per_capita": 3900,
+        "gini": 0.40,
+        "valor_mercado_mill": 200,
+        "minutos_promedio": 2850,
+        "experiencia_mundiales": 24,
+        "coef_clubes": 50
+    },
+    "Scotland": {
+        "pib_per_capita": 48000,
+        "gini": 0.33,
+        "valor_mercado_mill": 190,
+        "minutos_promedio": 2900,
+        "experiencia_mundiales": 17,
+        "coef_clubes": 58
+    },
+    "Haiti": {
+        "pib_per_capita": 1800,
+        "gini": 0.41,
+        "valor_mercado_mill": 6,
+        "minutos_promedio": 2200,
+        "experiencia_mundiales": 3,
+        "coef_clubes": 20
+    },
+    "United States": {
+        "pib_per_capita": 77000,
+        "gini": 0.41,
+        "valor_mercado_mill": 280,
+        "minutos_promedio": 2700,
+        "experiencia_mundiales": 37,
+        "coef_clubes": 60
+    },
+    "Turkey": {
+        "pib_per_capita": 13000,
+        "gini": 0.42,
+        "valor_mercado_mill": 210,
+        "minutos_promedio": 2900,
+        "experiencia_mundiales": 16,
+        "coef_clubes": 55
+    },
+    "Australia": {
+        "pib_per_capita": 65000,
+        "gini": 0.34,
+        "valor_mercado_mill": 130,
+        "minutos_promedio": 2750,
+        "experiencia_mundiales": 20,
+        "coef_clubes": 48
+    },
+    "Paraguay": {
+        "pib_per_capita": 6800,
+        "gini": 0.43,
+        "valor_mercado_mill": 110,
+        "minutos_promedio": 2650,
+        "experiencia_mundiales": 27,
+        "coef_clubes": 44
+    },
+    "Germany": {
+        "pib_per_capita": 53000,
+        "gini": 0.32,
+        "valor_mercado_mill": 720,
+        "minutos_promedio": 2950,
+        "experiencia_mundiales": 112,
+        "coef_clubes": 80
+    },
+    "Ecuador": {
+        "pib_per_capita": 6700,
+        "gini": 0.45,
+        "valor_mercado_mill": 140,
+        "minutos_promedio": 2700,
+        "experiencia_mundiales": 10,
+        "coef_clubes": 42
+    },
+    "Ivory Coast": {
+        "pib_per_capita": 2700,
+        "gini": 0.37,
+        "valor_mercado_mill": 180,
+        "minutos_promedio": 2850,
+        "experiencia_mundiales": 9,
+        "coef_clubes": 46
+    },
+    "Netherlands": {
+        "pib_per_capita": 61000,
+        "gini": 0.26,
+        "valor_mercado_mill": 550,
+        "minutos_promedio": 2900,
+        "experiencia_mundiales": 55,
+        "coef_clubes": 75
+    },
+    "Japan": {
+        "pib_per_capita": 36000,
+        "gini": 0.33,
+        "valor_mercado_mill": 240,
+        "minutos_promedio": 2850,
+        "experiencia_mundiales": 24,
+        "coef_clubes": 58
+    },
+    "Sweden": {
+        "pib_per_capita": 57000,
+        "gini": 0.28,
+        "valor_mercado_mill": 200,
+        "minutos_promedio": 2800,
+        "experiencia_mundiales": 47,
+        "coef_clubes": 60
+    },
+    "Tunisia": {
+        "pib_per_capita": 3900,
+        "gini": 0.33,
+        "valor_mercado_mill": 45,
+        "minutos_promedio": 2600,
+        "experiencia_mundiales": 15,
+        "coef_clubes": 35
+    },
+    "Belgium": {
+        "pib_per_capita": 54000,
+        "gini": 0.26,
+        "valor_mercado_mill": 480,
+        "minutos_promedio": 2900,
+        "experiencia_mundiales": 51,
+        "coef_clubes": 72
+    },
+    "Iran": {
+        "pib_per_capita": 4500,
+        "gini": 0.42,
+        "valor_mercado_mill": 70,
+        "minutos_promedio": 2500,
+        "experiencia_mundiales": 18,
+        "coef_clubes": 38
+    },
+    "Egypt": {
+        "pib_per_capita": 3800,
+        "gini": 0.32,
+        "valor_mercado_mill": 130,
+        "minutos_promedio": 2750,
+        "experiencia_mundiales": 7,
+        "coef_clubes": 42
+    },
+    "New Zealand": {
+        "pib_per_capita": 48000,
+        "gini": 0.36,
+        "valor_mercado_mill": 20,
+        "minutos_promedio": 2300,
+        "experiencia_mundiales": 6,
+        "coef_clubes": 30
+    },
+    "Spain": {
+        "pib_per_capita": 33000,
+        "gini": 0.35,
+        "valor_mercado_mill": 780,
+        "minutos_promedio": 2950,
+        "experiencia_mundiales": 67,
+        "coef_clubes": 82
+    },
+    "Uruguay": {
+        "pib_per_capita": 21000,
+        "gini": 0.40,
+        "valor_mercado_mill": 350,
+        "minutos_promedio": 2850,
+        "experiencia_mundiales": 56,
+        "coef_clubes": 68
+    },
+    "Saudi Arabia": {
+        "pib_per_capita": 32000,
+        "gini": 0.46,
+        "valor_mercado_mill": 30,
+        "minutos_promedio": 2400,
+        "experiencia_mundiales": 16,
+        "coef_clubes": 32
+    },
+    "Cape Verde": {
+        "pib_per_capita": 3800,
+        "gini": 0.42,
+        "valor_mercado_mill": 18,
+        "minutos_promedio": 2500,
+        "experiencia_mundiales": 0,
+        "coef_clubes": 28
+    },
+    "France": {
+        "pib_per_capita": 46000,
+        "gini": 0.31,
+        "valor_mercado_mill": 950,
+        "minutos_promedio": 3000,
+        "experiencia_mundiales": 73,
+        "coef_clubes": 85
+    },
+    "Senegal": {
+        "pib_per_capita": 1800,
+        "gini": 0.38,
+        "valor_mercado_mill": 200,
+        "minutos_promedio": 2850,
+        "experiencia_mundiales": 11,
+        "coef_clubes": 48
+    },
+    "Norway": {
+        "pib_per_capita": 88000,
+        "gini": 0.27,
+        "valor_mercado_mill": 380,
+        "minutos_promedio": 2800,
+        "experiencia_mundiales": 7,
+        "coef_clubes": 62
+    },
+    "Iraq": {
+        "pib_per_capita": 5800,
+        "gini": 0.30,
+        "valor_mercado_mill": 15,
+        "minutos_promedio": 2300,
+        "experiencia_mundiales": 3,
+        "coef_clubes": 25
+    },
+    "Argentina": {
+        "pib_per_capita": 14000,
+        "gini": 0.42,
+        "valor_mercado_mill": 700,
+        "minutos_promedio": 2900,
+        "experiencia_mundiales": 88,
+        "coef_clubes": 76
+    },
+    "Austria": {
+        "pib_per_capita": 56000,
+        "gini": 0.28,
+        "valor_mercado_mill": 280,
+        "minutos_promedio": 2850,
+        "experiencia_mundiales": 13,
+        "coef_clubes": 65
+    },
+    "Algeria": {
+        "pib_per_capita": 4800,
+        "gini": 0.28,
+        "valor_mercado_mill": 140,
+        "minutos_promedio": 2700,
+        "experiencia_mundiales": 13,
+        "coef_clubes": 44
+    },
+    "Jordan": {
+        "pib_per_capita": 4500,
+        "gini": 0.34,
+        "valor_mercado_mill": 8,
+        "minutos_promedio": 2300,
+        "experiencia_mundiales": 0,
+        "coef_clubes": 22
+    },
+    "Portugal": {
+        "pib_per_capita": 27000,
+        "gini": 0.34,
+        "valor_mercado_mill": 650,
+        "minutos_promedio": 2900,
+        "experiencia_mundiales": 35,
+        "coef_clubes": 74
+    },
+    "Colombia": {
+        "pib_per_capita": 7000,
+        "gini": 0.54,
+        "valor_mercado_mill": 260,
+        "minutos_promedio": 2800,
+        "experiencia_mundiales": 22,
+        "coef_clubes": 56
+    },
+    "Uzbekistan": {
+        "pib_per_capita": 2500,
+        "gini": 0.35,
+        "valor_mercado_mill": 25,
+        "minutos_promedio": 2400,
+        "experiencia_mundiales": 0,
+        "coef_clubes": 26
+    },
+    "DR Congo": {
+        "pib_per_capita": 650,
+        "gini": 0.42,
+        "valor_mercado_mill": 60,
+        "minutos_promedio": 2600,
+        "experiencia_mundiales": 3,
+        "coef_clubes": 32
+    },
+    "England": {
+        "pib_per_capita": 49000,
+        "gini": 0.35,
+        "valor_mercado_mill": 1100,
+        "minutos_promedio": 3100,
+        "experiencia_mundiales": 74,
+        "coef_clubes": 88
+    },
+    "Croatia": {
+        "pib_per_capita": 21000,
+        "gini": 0.29,
+        "valor_mercado_mill": 300,
+        "minutos_promedio": 2950,
+        "experiencia_mundiales": 30,
+        "coef_clubes": 66
+    },
+    "Ghana": {
+        "pib_per_capita": 2300,
+        "gini": 0.43,
+        "valor_mercado_mill": 150,
+        "minutos_promedio": 2750,
+        "experiencia_mundiales": 21,
+        "coef_clubes": 45
+    },
+    "Panama": {
+        "pib_per_capita": 17000,
+        "gini": 0.49,
+        "valor_mercado_mill": 25,
+        "minutos_promedio": 2500,
+        "experiencia_mundiales": 3,
+        "coef_clubes": 30
+    }
+}

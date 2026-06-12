@@ -1,0 +1,33 @@
+{
+  "_doc": "Archivo editable. Todos los ajustes estan en puntos Elo (referencia: 25 pts ~ perder una figura clave; 50 pts ~ crisis grave). Re-ejecuta run_all.py tras editar.",
+  "parametros": {
+    "bono_local": 60,
+    "bono_mexico_en_eua": 25,
+    "factor_local_ko": 0.5,
+    "penal_altitud": 12,
+    "penal_calor": 8,
+    "iteraciones": 20000,
+    "semilla": 42
+  },
+  "_doc_lesiones": "Bajas confirmadas a 11-jun-2026 (fuentes: ESPN/SI/Goal). Brasil: Rodrygo y Militao fuera, Estevao fuera, Neymar entre algodones. Francia: Ekitike y Kamara fuera. Alemania: Gnabry y ter Stegen fuera. Paises Bajos: Xavi Simons y Timber fuera. Japon: Mitoma fuera. Canada: Alphonso Davies en duda.",
+  "lesiones_elo": {
+    "Brazil": -20,
+    "France": -10,
+    "Germany": -12,
+    "Netherlands": -15,
+    "Japan": -15,
+    "Canada": -15
+  },
+  "_doc_contexto": "Ajustes discrecionales por economia, politica, salud, moral, crisis federativa, etc. El Elo ya captura la forma reciente; usa esto solo para hechos NO reflejados en resultados.",
+  "contexto_elo": {},
+  "_doc_avanzado": "Pesos para traducir factores socio-economicos/deportivos (data/contexto_avanzado.json) a puntos Elo. Formula: ajuste = peso_pib * normalizar(pib) + peso_valor * normalizar(valor) + peso_fisico * (3000-minutos)/100 + peso_experiencia * (exp-15)/10 + peso_clubes * (coef-50)/10. Poner peso=0 para desactivar.",
+  "contexto_avanzado_pesos": {
+    "peso_pib": 3.0,
+    "peso_gini": -5.0,
+    "peso_valor_mercado": 8.0,
+    "peso_fisico": 3.0,
+    "peso_experiencia": 4.0,
+    "peso_clubes": 5.0,
+    "activo": true
+  }
+}

@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+dist/
+
+# Reportes generados (opcional: quitá el # si querés ignorarlos)
+# reports/analisis_historico.md
+# reports/predicciones_2026.md
+# reports/prob_avance_2026.csv
+# reports/partidos_grupos_2026.csv
+# reports/bitacora_evaluacion.csv
+# reports/validacion_backtest.md
+
+# Archivos temporales
+/tmp/
+*.tmp
+*.swp
+*.swo
+*~
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+
+# Cartera de apuestas (si vuelve a generarse)
+data/cartera.json

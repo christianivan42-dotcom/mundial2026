@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mundial 2026 · Predictor en vivo</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --panel: #161b22;
+      --borde: #30363d;
+      --texto: #e6edf3;
+      --sub: #8b949e;
+      --verde: #3fb950;
+      --rojo: #f85149;
+      --azul: #58a6ff;
+      --oro: #d29922;
+      --vivo: #ff4d4d;
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--texto);
+      font: 15px/1.45 "Segoe UI", system-ui, sans-serif
+    }
+
+    header {
+      padding: 18px 22px 10px;
+      border-bottom: 1px solid var(--borde);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 14px
+    }
+
+    h1 {
+      font-size: 21px;
+      margin: 0
+    }
+
+    #meta {
+      color: var(--sub);
+      font-size: 12.5px
+    }
+
+    .dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--verde);
+      margin-right: 5px;
+      vertical-align: 1px
+    }
+
+    .dot.off {
+      background: var(--rojo)
+    }
+
+    nav {
+      display: flex;
+      gap: 8px;
+      padding: 12px 22px;
+      flex-wrap: wrap
+    }
+
+    nav button {
+      background: var(--panel);
+      color: var(--texto);
+      border: 1px solid var(--borde);
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px
+    }
+
+    nav button.act {
+      background: var(--azul);
+      color: #06223f;
+      font-weight: 600;
+      border-color: var(--azul)
+    }
+
+    main {
+      padding: 10px 22px 60px;
+      max-width: 1100px;
+      margin: 0 auto
+    }
+
+    .dias {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin: 10px 0 16px
+    }
+
+    .dias button {
+      background: none;
+      border: 1px solid var(--borde);
+      color: var(--sub);
+      border-radius: 6px;
+      padding: 4px 9px;
+      cursor: pointer;
+      font-size: 12.5px
+    }
+
+    .dias button.act {
+      color: var(--texto);
+      border-color: var(--azul);
+      background: #11243c
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--borde);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 10px
+    }
+
+    .fila {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap
+    }
+
+    .eq {
+      font-weight: 600;
+      font-size: 16px
+    }
+
+    .marc {
+      font-size: 20px;
+      font-weight: 700;
+      min-width: 54px;
+      text-align: center
+    }
+
+    .estado {
+      font-size: 12px;
+      color: var(--sub)
+    }
+
+    .estado.vivo {
+      color: var(--vivo);
+      font-weight: 700;
+      animation: lat 1.4s infinite
+    }
+
+    @keyframes lat {
+      50% {
+        opacity: .45
+      }
+    }
+
+    .ciudad {
+      color: var(--sub);
+      font-size: 12px
+    }
+
+    .barra {
+      display: flex;
+      height: 18px;
+      border-radius: 5px;
+      overflow: hidden;
+      margin-top: 9px;
+      font-size: 11px;
+      color: #04121f;
+      font-weight: 700
+    }
+
+    .barra div {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden
+    }
+
+    .b1 {
+      background: #3fb950
+    }
+
+    .bx {
+      background: #8b949e
+    }
+
+    .b2 {
+      background: #58a6ff
+    }
+
+    .mp {
+      font-size: 12px;
+      color: var(--sub);
+      margin-top: 5px
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--panel);
+      border: 1px solid var(--borde);
+      border-radius: 10px;
+      overflow: hidden
+    }
+
+    th,
+    td {
+      padding: 7px 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--borde);
+      font-size: 13.5px
+    }
+
+    th {
+      color: var(--sub);
+      font-weight: 600;
+      background: #10151c
+    }
+
+    tr:last-child td {
+      border-bottom: none
+    }
+
+    .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums
+    }
+
+    .mini {
+      height: 7px;
+      background: #21262d;
+      border-radius: 4px;
+      overflow: hidden;
+      min-width: 70px
+    }
+
+    .mini i {
+      display: block;
+      height: 100%;
+      background: var(--oro)
+    }
+
+    h2 {
+      font-size: 17px;
+      margin: 22px 0 10px
+    }
+
+    h3 {
+      font-size: 15px;
+      margin: 18px 0 8px;
+      color: var(--azul)
+    }
+
+    .pod {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px
+    }
+
+    .pod .card {
+      flex: 1;
+      min-width: 180px;
+      text-align: center;
+      margin: 0
+    }
+
+    .pod .p {
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--oro)
+    }
+
+    .pod .n {
+      font-size: 17px;
+      font-weight: 700;
+      margin-top: 2px
+    }
+
+    .pod .r {
+      color: var(--sub);
+      font-size: 12px
+    }
+
+    .nota {
+      color: var(--sub);
+      font-size: 12px;
+      margin-top: 14px
+    }
+
+    .vivobadge {
+      background: var(--vivo);
+      color: #fff;
+      border-radius: 5px;
+      font-size: 11px;
+      padding: 1px 7px;
+      font-weight: 700;
+      margin-left: 8px
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>🏆 Mundial 2026 — Predictor en tiempo real</h1>
+    <span id="meta">cargando…</span>
+  </header>
+  <nav>
+    <button id="t-dia" class="act" onclick="ver('dia')">📅 Partidos por día</button>
+    <button id="t-grupos" onclick="ver('grupos')">🧮 Grupos</button>
+    <button id="t-cuadro" onclick="ver('cuadro')">🗂️ Cuadro</button>
+    <button id="t-torneo" onclick="ver('torneo')">🌍 Torneo completo</button>
+  </nav>
+  <main>
+    <div id="v-dia"></div>
+    <div id="v-grupos" style="display:none"></div>
+    <div id="v-cuadro" style="display:none"></div>
+    <div id="v-torneo" style="display:none"></div>
+  </main>
+  <script>
+    let D = null, vista = 'dia', dia = null;
+    const pc = x => (100 * x).toFixed(x >= 0.095 ? 0 : 1) + '%';
+    const hoy = () => new Date().toISOString().slice(0, 10);
+
+    function ver(v) {
+      vista = v;
+      for (const t of ['dia', 'grupos', 'cuadro', 'torneo']) {
+        document.getElementById('t-' + t).className = (t === v) ? 'act' : '';
+        document.getElementById('v-' + t).style.display = (t === v) ? '' : 'none';
+      }
+      pintar();
+    }
+
+    function barra(p1, px, p2, l, v) {
+      const seg = (c, p, t) => p > 0.001 ? `<div class="${c}" style="flex:${Math.max(p, 0.04)}">${p > 0.12 ? t + ' ' + pc(p) : ''}</div>` : '';
+      return `<div class="barra">${seg('b1', p1, l)}${seg('bx', px, 'Empate')}${seg('b2', p2, v)}</div>`;
+    }
+
+    function cardPartido(p) {
+      let est, marc;
+      if (p.estado === 'vivo') { est = `<span class="estado vivo">● EN VIVO ${p.minuto ?? ''}'</span>`; marc = p.marcador; }
+      else if (p.estado === 'final') { est = '<span class="estado">FINAL</span>'; marc = p.marcador; }
+      else { est = '<span class="estado">por jugar</span>'; marc = 'vs'; }
+      let extra = '';
+      if (p.estado === 'vivo' && p.pre_p1 !== undefined) {
+        extra = `<div style="margin-top:10px;padding:8px 10px;background:#1a1f2b;border-radius:6px;border-left:3px solid var(--oro)">
+          <div style="font-size:11px;color:var(--sub);margin-bottom:5px">📋 PREDICCIÓN ORIGINAL (pre-partido)</div>
+          ${barra(p.pre_p1, p.pre_px, p.pre_p2, p.local, p.visita)}
+          <div class="mp" style="margin-top:4px">marcador más probable: <b>${p.pre_marcador_prob ?? '—'}</b></div>
+        </div>
+        <div style="margin-top:12px;padding:8px 10px;background:#1a201f;border-radius:6px;border-left:3px solid var(--vivo)">
+          <div style="font-size:11px;color:var(--sub);margin-bottom:5px">🔄 AJUSTE EN VIVO (con marcador y minuto actuales)</div>
+          ${barra(p.p1, p.px, p.p2, p.local, p.visita)}
+          <div class="mp" style="margin-top:4px">marcador más probable: <b>${p.marcador_prob ?? '—'}</b></div>
+        </div>`;
+      }
+      return `<div class="card">
+    <div class="fila">
+      <span class="eq" style="flex:1;text-align:right">${p.local}</span>
+      <span class="marc">${marc}</span>
+      <span class="eq" style="flex:1">${p.visita}</span>
+    </div>
+    <div class="fila" style="justify-content:center;gap:14px">
+      ${est}<span class="ciudad">Grupo ${p.grupo ?? '—'} · ${p.ciudad ?? ''}</span>
+    </div>
+    ${p.estado === 'vivo' && p.pre_p1 !== undefined ? extra : barra(p.p1, p.px, p.p2, p.local, p.visita)}
+    ${p.estado === 'vivo' && p.pre_p1 !== undefined ? '' : `<div class="mp">marcador final más probable: <b>${p.marcador_prob ?? '—'}</b>
+      ${p.estado === 'vivo' ? ' (recalculado con el marcador y minuto actuales)' : ''}</div>`}
+  </div>`;
+    }
+
+    function vDia() {
+      const fechas = [...new Set(D.partidos.map(p => p.fecha))].sort();
+      if (!dia) dia = fechas.includes(hoy()) ? hoy() : fechas[0];
+      let h = '<div class="dias">' + fechas.map(f =>
+        `<button class="${f === dia ? 'act' : ''}" onclick="dia='${f}';pintar()">${f.slice(5)}</button>`).join('') + '</div>';
+      const del = D.partidos.filter(p => p.fecha === dia);
+      const vivos = del.filter(p => p.estado === 'vivo').length;
+      h += `<h2>${dia}${vivos ? '<span class="vivobadge">' + vivos + ' en vivo</span>' : ''}</h2>`;
+      h += del.map(cardPartido).join('');
+      const ko = (D.eliminatorias || []).filter(p => p.fecha === dia);
+      if (ko.length) {
+        h += '<h2>Eliminatorias</h2>' + ko.map(p => {
+          const pp = p.p_pasa_local;
+          return `<div class="card"><div class="fila">
+      <span class="eq" style="flex:1;text-align:right">${p.local}</span>
+      <span class="marc">${p.marcador ?? 'vs'}</span>
+      <span class="eq" style="flex:1">${p.visita}</span></div>
+      <div class="fila" style="justify-content:center">
+        <span class="estado ${p.estado === 'in' ? 'vivo' : ''}">${p.estado === 'in' ? '● EN VIVO ' + (p.minuto ?? '') + "'" : (p.ganador ? 'pasó ' + p.ganador : p.estado)}</span></div>
+      ${pp != null ? barra(pp, 0, 1 - pp, p.local + ' pasa', p.visita + ' pasa') : ''}</div>`;
+        }).join('');
+      }
+      document.getElementById('v-dia').innerHTML = h;
+    }
+
+    function vGrupos() {
+      let h = '';
+      for (const L of Object.keys(D.grupos).sort()) {
+        h += `<h3>Grupo ${L}</h3><table><tr><th>Selección</th><th class="num">Elo</th>
+        <th class="num">1º</th><th class="num">2º</th><th class="num">3º clasif.</th>
+        <th class="num">Clasifica a R32</th><th></th></tr>`;
+        for (const e of D.grupos[L])
+          h += `<tr><td>${e.equipo}</td><td class="num">${e.elo}</td>
+          <td class="num">${pc(e.p1)}</td><td class="num">${pc(e.p2)}</td>
+          <td class="num">${pc(e.p3q)}</td><td class="num"><b>${pc(e.clasifica)}</b></td>
+          <td><div class="mini"><i style="width:${100 * e.clasifica}%"></i></div></td></tr>`;
+        h += '</table>';
+      }
+      document.getElementById('v-grupos').innerHTML = h;
+    }
+
+    function vCuadro() {
+      if (!D.cuadro) {
+        document.getElementById('v-cuadro').innerHTML =
+          '<p class="nota">El cuadro aparecerá tras la próxima re-simulación (máx. 2 min)…</p>'; return;
+      }
+      const eqf = (l) => l.length ? `${l[0].equipo} <span style="color:var(--sub)">${pc(l[0].p)}</span>` : '—';
+      let h = `<p class="nota">Cada llave muestra el ocupante <b>más probable</b> de cada lado
+    (con su probabilidad de llegar ahí) y, en dorado, el ganador más probable de esa llave.
+    Es la proyección modal sobre ${D.simulaciones.toLocaleString()} simulaciones — se
+    reajusta sola con cada resultado real.</p>
+    <div style="display:flex;gap:14px;overflow-x:auto;align-items:flex-start;padding-bottom:14px">`;
+      for (const r of D.cuadro) {
+        h += `<div style="min-width:250px;flex-shrink:0"><h3>${r.ronda}</h3>`;
+        for (const m of r.llaves) {
+          const w = m.ganador[0] || null;
+          h += `<div class="card" style="padding:9px 12px;margin-bottom:8px">
+        <div style="font-size:10.5px;color:var(--sub)">${m.id} · ${m.etiqueta}</div>
+        <div style="margin-top:4px">${eqf(m.ladoA)}</div>
+        <div>${eqf(m.ladoB)}</div>
+        ${w ? `<div style="margin-top:5px;font-size:12.5px;color:var(--oro)">→ pasa <b>${w.equipo}</b> ${pc(w.p)}</div>` : ''}
+      </div>`;
+        }
+        h += '</div>';
+      }
+      const fin = D.cuadro[D.cuadro.length - 1].llaves[0];
+      const camp = D.torneo[0];
+      h += `<div style="min-width:220px;flex-shrink:0"><h3>🏆 Campeón</h3>
+      <div class="card" style="text-align:center">
+      <div class="p" style="font-size:26px;font-weight:800;color:var(--oro)">${camp.equipo}</div>
+      <div class="r" style="color:var(--sub);font-size:12px">${pc(camp.campeon)} de probabilidad</div>
+      </div></div></div>`;
+      document.getElementById('v-cuadro').innerHTML = h;
+    }
+
+    function vTorneo() {
+      const t = D.torneo;
+      let h = '<div class="pod">' + t.slice(0, 3).map((e, i) =>
+        `<div class="card"><div>${['🥇', '🥈', '🥉'][i]}</div>
+     <div class="p">${pc(e.campeon)}</div><div class="n">${e.equipo}</div>
+     <div class="r">probabilidad de ser campeón</div></div>`).join('') + '</div>';
+      h += `<table><tr><th>#</th><th>Selección</th><th>Grupo</th><th class="num">Elo</th>
+      <th class="num">R32</th><th class="num">R16</th><th class="num">Cuartos</th>
+      <th class="num">Semis</th><th class="num">Final</th>
+      <th class="num">Campeón</th><th></th></tr>`;
+      t.forEach((e, i) => {
+        h += `<tr><td>${i + 1}</td><td><b>${e.equipo}</b></td><td>${e.grupo}</td>
+    <td class="num">${e.elo}</td><td class="num">${pc(e.r32)}</td>
+    <td class="num">${pc(e.r16)}</td><td class="num">${pc(e.cuartos)}</td>
+    <td class="num">${pc(e.semis)}</td><td class="num">${pc(e.final)}</td>
+    <td class="num"><b>${pc(e.campeon)}</b></td>
+    <td><div class="mini"><i style="width:${Math.min(100, 400 * e.campeon)}%"></i></div></td></tr>`;
+      });
+      h += `</table><p class="nota">Probabilidades = frecuencias sobre ${D.simulaciones.toLocaleString()}
+      simulaciones Monte Carlo del torneo completo, condicionadas a todos los resultados
+      reales (finales y en vivo) al momento de la última actualización.</p>`;
+      document.getElementById('v-torneo').innerHTML = h;
+    }
+
+
+    function pintar() {
+      if (!D || !D.partidos) return;
+      const ev = (D.evaluacion && D.evaluacion.n > 0)
+        ? ` · autoevaluación: ${D.evaluacion.n} partidos, log-loss ${D.evaluacion.log_loss}, acierto ${Math.round(100 * D.evaluacion.acierto)}%` : '';
+      document.getElementById('meta').innerHTML =
+        `<span class="dot ${D.fuente_vivo_ok ? '' : 'off'}"></span>` +
+        (D.fuente_vivo_ok ? 'fuente en vivo conectada' : 'sin fuente en vivo') +
+        ` · actualizado ${new Date(D.actualizado).toLocaleTimeString()} · ${D.simulaciones.toLocaleString()} sims${ev}`;
+      if (vista === 'dia') vDia(); else if (vista === 'grupos') vGrupos();
+      else if (vista === 'cuadro') vCuadro();
+      else vTorneo();
+    }
+
+    async function tick() {
+      try { const r = await fetch('/api/estado'); D = await r.json(); pintar(); }
+      catch (e) { console.error(e); }
+      setTimeout(tick, 30000);
+    }
+    tick();
+  </script>
+</body>
+
+</html>
