@@ -77,10 +77,10 @@ def pase_elo(partidos, fechas_snapshot=(), marcar_torneos=()):
       ratings        : dict equipo -> Elo final (al dia de hoy)
       snapshots      : dict fecha -> copia de ratings JUSTO ANTES de esa fecha
       muestras_fit   : [(goles, diff_elo_efectivo)] partidos competitivos 2010+
-                       (dos muestras por partido, una por equipo)
-      partidos_fit   : [(la_info)] por partido para ajustar rho:
-                       (goles_a, goles_b, diff_a) con diff_a desde el lado A
-      partidos_wc    : dict anio -> [(fila, ra_pre, rb_pre)] para validacion
+      partidos_fit   : [(ga, gb, diff_a)] para ajustar rho
+      partidos_wc    : dict anio -> [(fila, ra_pre, rb_pre)]
+      momentum       : dict equipo -> delta Elo ultimos 10 partidos (forma reciente)
+      h2h_reciente   : dict (a,b) -> (pct_victorias_a, n_enfrentamientos)
     """
     ratings = defaultdict(lambda: ELO_INICIAL)
     n_jugados = defaultdict(int)
@@ -89,6 +89,8 @@ def pase_elo(partidos, fechas_snapshot=(), marcar_torneos=()):
     muestras_fit = []
     partidos_fit = []
     partidos_wc = defaultdict(list)
+    # momentum: guardamos los ultimos 10 deltas Elo por equipo
+    historial_deltas = defaultdict(list)
 
     for fila in partidos:
         if fila["home_score"] in ("NA", "", None):
@@ -103,8 +105,6 @@ def pase_elo(partidos, fechas_snapshot=(), marcar_torneos=()):
         ra, rb = ratings[a], ratings[b]
         bono = 0.0 if neutral else HOME_ELO
 
-        # muestras para el modelo de goles (solo competitivos modernos,
-        # equipos con historial suficiente para que su Elo sea fiable)
         if (fecha >= "2010-01-01" and fila["tournament"].lower() != "friendly"
                 and n_jugados[a] >= 30 and n_jugados[b] >= 30):
             diff_a = (ra + bono) - rb
@@ -112,13 +112,11 @@ def pase_elo(partidos, fechas_snapshot=(), marcar_torneos=()):
             muestras_fit.append((gb, -diff_a))
             partidos_fit.append((ga, gb, diff_a))
 
-        # registrar partidos de mundiales para validacion retro
         if fila["tournament"] == "FIFA World Cup":
             anio = fecha[:4]
             if anio in marcar_torneos:
                 partidos_wc[anio].append((fila, ra, rb))
 
-        # actualizacion Elo
         we = esperado(ra + bono, rb)
         if ga > gb:
             w = 1.0
@@ -132,10 +130,27 @@ def pase_elo(partidos, fechas_snapshot=(), marcar_torneos=()):
         ratings[b] = rb - delta
         n_jugados[a] += 1
         n_jugados[b] += 1
+        # guardar deltas para momentum (ultimos 10)
+        historial_deltas[a].append(delta)
+        historial_deltas[b].append(-delta)
+        if len(historial_deltas[a]) > 10:
+            historial_deltas[a].pop(0)
+        if len(historial_deltas[b]) > 10:
+            historial_deltas[b].pop(0)
 
-    for f in pendientes:           # snapshots posteriores al ultimo partido
+    for f in pendientes:
         snapshots[f] = dict(ratings)
-    return dict(ratings), snapshots, muestras_fit, partidos_fit, dict(partidos_wc)
+
+    # calcular momentum: promedio de los ultimos 10 deltas
+    momentum = {}
+    for e, deltas in historial_deltas.items():
+        if len(deltas) >= 3:
+            momentum[e] = sum(deltas) / len(deltas)
+        else:
+            momentum[e] = 0.0
+
+    return (dict(ratings), snapshots, muestras_fit, partidos_fit,
+            dict(partidos_wc), momentum)
 
 
 # ------------------------------------------------- modelo de goles (Poisson)
@@ -353,7 +368,7 @@ def preparar_modelo(marcar_torneos=("2014", "2018", "2022"),
                     fechas_snapshot=("2014-06-12", "2018-06-14", "2022-11-20")):
     """Pipeline completo: Elo + ajuste del modelo de goles. Devuelve todo."""
     partidos = cargar_partidos()
-    ratings, snaps, muestras, pfit, pwc = pase_elo(
+    ratings, snaps, muestras, pfit, pwc, momentum = pase_elo(
         partidos, fechas_snapshot=fechas_snapshot, marcar_torneos=marcar_torneos)
     a, b = ajustar_poisson(muestras)
     rho = ajustar_rho(pfit, a, b)
@@ -362,4 +377,5 @@ def preparar_modelo(marcar_torneos=("2014", "2018", "2022"),
         "partidos": partidos, "ratings": ratings, "snapshots": snaps,
         "modelo": modelo, "n_muestras": len(muestras), "partidos_wc": pwc,
         "params": {"a": a, "b": b, "rho": rho},
+        "momentum": momentum,
     }

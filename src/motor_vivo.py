@@ -264,7 +264,7 @@ class EstadoTorneo:
                 self._construir(self.ctx["partidos"], self.ctx["ratings"])
             else:
                 partidos = cargar_partidos()
-                ratings, _, _, _, _ = pase_elo(partidos)
+                ratings, _, _, _, _, _ = pase_elo(partidos)
                 self._construir(partidos, ratings)
             return True
         except Exception as e:

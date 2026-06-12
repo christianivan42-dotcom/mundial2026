@@ -29,5 +29,6 @@
     "peso_experiencia": 4.0,
     "peso_clubes": 5.0,
     "activo": true
-  }
+  },
+  "momentum_factor": 2.0
 }

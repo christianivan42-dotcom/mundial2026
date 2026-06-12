@@ -326,10 +326,13 @@ def main(ctx=None):
     # contexto avanzado (economia, valor mercado, fisico, experiencia, clubes)
     ctx_avanzado = cargar_contexto_avanzado()
     pesos_avanzado = ajustes.get("contexto_avanzado_pesos", {})
+    momentum_factor = ajustes.get("momentum_factor", 0.0)
+    momentum = ctx.get("momentum", {})
     base = {}
     for e in {t for r in fixtures for t in (r["home_team"], r["away_team"])}:
         base[e] = (ctx["ratings"][e] + extra.get(e, 0.0)
-                   + calcular_ajuste_avanzado(e, ctx_avanzado, pesos_avanzado))
+                   + calcular_ajuste_avanzado(e, ctx_avanzado, pesos_avanzado)
+                   + momentum_factor * momentum.get(e, 0.0))
 
     # Elo efectivo por partido de grupos (sede conocida -> factores reales)
     fixtures_por_grupo = defaultdict(list)
