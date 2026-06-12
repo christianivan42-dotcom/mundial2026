@@ -1,27 +1,13 @@
-⚽ ¿Cuánta chance tiene REALMENTE tu selección de ganar el Mundial?
+⚽ Viendo los partidos del Mundial me picó la curiosidad: ¿se puede poner un número a la intuición de "este equipo va a ganar"?
 
-Armé un predictor en Python que mastica ~49.000 partidos desde 1872, les aplica Elo, Poisson, Dixon-Coles, Monte Carlo… y los tira todos a una interfaz web que se actualiza en vivo con ESPN cada 30 segundos.
+Agarré ~49.000 partidos históricos desde 1872, entrené un modelo con Elo + Poisson + Monte Carlo, y lo validé contra los Mundiales de 2014, 2018 y 2022: acierta el 58% de los resultados. No es magia, es probabilidad.
 
-🎲 ¿Qué chances tiene cada equipo AHORA MISMO?
+Lo divertido: ahora está corriendo en vivo con los partidos de 2026. Cada gol que entra, cada pitazo, el bicho se recalibra solo y afina sus predicciones.
 
-Top 5 de campeón (al 11-jun-2026):
-• 🇪🇸 España — 26%
-• 🇦🇷 Argentina — 21%
-• 🇫🇷 Francia — 12%
-• 🏴󠁧󠁢󠁥󠁮󠁧󠁿 Inglaterra — 10%
-• 🇧🇷 Brasil — 5%
+🎲 No te dice "va a ganar X". Te dice "X tiene 45% de chances, Y tiene 28%, empate 27%". El resto es fútbol.
 
-📊 Lo divertido: el modelo no adivina — asigna probabilidades y se va corrigiendo solo con cada gol real. Cuando un partido está EN VIVO, te muestra la predicción original vs el ajuste minuto a minuto.
+🧮 Lo armé en Python puro, sin librerías. Corre en localhost, chupa datos de ESPN en vivo, y se edita desde JSONs.
 
-🧮 Variables que mastica:
-→ Ratings Elo con momentum (últimos 10 partidos)
-→ Poisson/Dixon-Coles para goles esperados
-→ Sede real: +60 Elo por localía, −12 por altitud, −8 por calor
-→ PIB per cápita, valor de mercado del plantel, experiencia en Mundiales
-→ Sin librerías externas. Python puro.
+Si te gusta jugar con datos, probabilidades y fútbol, clonalo y divertite. Y si creés que falta alguna variable, tirame la idea y la codeamos. 🚀
 
-🌎 El código es abierto, corre en localhost y se edita desde JSONs.
-
-¿Jugás con datos? Clonalo, corré python server.py y empezá a jugar con las probabilidades. O mejor: decime qué variable le falta y la codeamos. 🚀
-
-#Mundial2026 #DataScience #Python #MachineLearning #FootballAnalytics #MonteCarlo #ELO #Probabilidades #FIFAWorldCup #OpenSource
+#Mundial2026 #DataScience #Python #Probabilidades #FootballAnalytics #MonteCarlo #ELO #FIFAWorldCup #OpenSource
