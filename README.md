@@ -4,12 +4,52 @@ Modelo matemático-estadístico que estudia **todos los partidos de los Mundiale
 2014, 2018 y 2022** (y en general ~49.000 partidos internacionales desde 1872)
 para predecir el Mundial 2026 mediante simulación Monte Carlo.
 
+## Instalación
+
+**Requisito único: Python 3.9 o superior.** No necesita pip install ni dependencias externas — solo la biblioteca estándar.
+
+### Windows
+```powershell
+# 1. Instalá Python 3 desde https://python.org (marcá "Add to PATH")
+# 2. Abrí PowerShell o CMD
+git clone https://github.com/TU_USUARIO/mundial2026.git
+cd mundial2026
+python server.py
+# Abrí http://localhost:8000 en el navegador
+```
+
+### macOS
+```bash
+# 1. Instalá Python 3 (si no lo tenés)
+brew install python3
+# 2. Cloná y ejecutá
+git clone https://github.com/TU_USUARIO/mundial2026.git
+cd mundial2026
+python3 server.py
+# Abrí http://localhost:8000
+```
+> Si usás pyenv y sale error SSL: ejecutá `./run_server.sh` en vez de `python3 server.py`.
+
+### Linux (Ubuntu/Debian)
+```bash
+sudo apt install python3 git -y
+git clone https://github.com/TU_USUARIO/mundial2026.git
+cd mundial2026
+python3 server.py
+# Abrí http://localhost:8000
+```
+
+### Verificar que funciona
+```bash
+curl http://localhost:8000/api/estado   # debe devolver JSON con partidos y probabilidades
+```
+
 ## Cómo usarlo
 
 ```
 python server.py           # PREDICTOR EN VIVO -> http://localhost:8000
 python run_all.py          # corre todo: análisis + validación + simulación
-python src\ver_inicio.py 2026-06-20   # pronósticos hasta una fecha dada
+python src/ver_inicio.py 2026-06-20   # pronósticos hasta una fecha dada
 ```
 
 ## Predictor en tiempo real (`server.py`)
